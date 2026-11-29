@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: soft-rh-api
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api-docs
+    envVars:
+      - key: MONGODB_URI
+        sync: false
