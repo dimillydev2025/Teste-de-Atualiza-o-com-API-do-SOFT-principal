@@ -8,6 +8,25 @@ const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
 
 const app = express();
 
+app.use((req, res, next) => {
+  res.on('finish', () => {
+    const timestamp = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: 'America/Sao_Paulo',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hourCycle: 'h23'
+    }).format(new Date());
+
+    console.log(`[LOG] ${timestamp} | ${req.method} ${req.originalUrl} | Status: ${res.statusCode}`);
+  });
+
+  next();
+});
+
 app.use(cors());
 app.use(express.json());
 
